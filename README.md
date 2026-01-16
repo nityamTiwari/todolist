@@ -22,6 +22,7 @@ The app allows users to securely log in and manage their daily tasks with smooth
 - Update existing tasks
 - Delete tasks
 - Mark tasks as completed
+- all task present in sorted form
 
 ---
 
