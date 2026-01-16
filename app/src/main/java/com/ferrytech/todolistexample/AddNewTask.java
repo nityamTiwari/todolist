@@ -1,8 +1,6 @@
 package com.ferrytech.todolistexample;
 
 import android.app.Activity;
-import android.app.admin.DevicePolicyManager;
-import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -102,7 +100,7 @@ public class AddNewTask extends BottomSheetDialogFragment {
                     ToDoModel task = new ToDoModel();
                     task.setTask(text);
                     task.setStatus(0);
-                    db.insertTask(task); // ✅ Save the new task into the database
+                    db.insertTask(task);
                 }
                 dismiss();
             }
@@ -118,6 +116,13 @@ public class AddNewTask extends BottomSheetDialogFragment {
            ((DialogCloseListner)activity).handleDialogClose(dialog);
        }
    }
-
+// btnLogout.setOnClickListener(v -> {
+//        auth.signOut();
+//
+//        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+//        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//        startActivity(intent);
+//        finish();
+//    });
 
 }

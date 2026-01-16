@@ -58,29 +58,38 @@ public class DatabaseHandler extends SQLiteOpenHelper {
 
     }
 
-    public List<ToDoModel> getAllTask(){
+    public List<ToDoModel> getAllTask() {
         List<ToDoModel> taskList = new ArrayList<>();
         Cursor cr = null;
-        db.beginTransaction();
-        try{
-            cr = db.query(TODO_TABLE,null,null,null,null,null,null,null);
-            if (cr != null){
-                if (cr.moveToFirst()){
-                    do{
-                        ToDoModel task = new ToDoModel();
-                        task.setId(cr.getInt(cr.getColumnIndexOrThrow(ID)));
-                        task.setTask(cr.getString(cr.getColumnIndexOrThrow(TASK)));
-                        task.setStatus(cr.getInt(cr.getColumnIndexOrThrow(STATUS)));
-                        taskList.add(task);
-                    }while(cr.moveToNext());
-                }
-            }
-        }finally {
-            db.endTransaction();
-            cr.close();
-        }
-        return taskList;
 
+        db.beginTransaction();
+        try {
+            cr = db.query(
+                    TODO_TABLE,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    TASK + " COLLATE NOCASE ASC"
+            );
+
+            if (cr != null && cr.moveToFirst()) {
+                do {
+                    ToDoModel task = new ToDoModel();
+                    task.setId(cr.getInt(cr.getColumnIndexOrThrow(ID)));
+                    task.setTask(cr.getString(cr.getColumnIndexOrThrow(TASK)));
+                    task.setStatus(cr.getInt(cr.getColumnIndexOrThrow(STATUS)));
+                    taskList.add(task);
+                } while (cr.moveToNext());
+            }
+
+        } finally {
+            db.endTransaction();
+            if (cr != null) cr.close();
+        }
+
+        return taskList;
     }
 
     public void updateStatus(int id, int status){

@@ -32,7 +32,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/tasksRecyclerView"
         android:layout_below="@id/titleSection"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
         android:nestedScrollingEnabled="true"
         />
 

@@ -2,6 +2,8 @@ package com.ferrytech.todolistexample;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
+
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -45,4 +47,9 @@ public class LoginActivity extends AppCompatActivity {
         signup.setOnClickListener(v ->
                 startActivity(new Intent(this, SignupActivity.class)));
     }
+
+    private boolean isValidEmail(String email) {
+        return Patterns.EMAIL_ADDRESS.matcher(email).matches();
+    }
+
 }

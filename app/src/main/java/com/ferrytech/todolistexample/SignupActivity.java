@@ -3,6 +3,8 @@ package com.ferrytech.todolistexample;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.*;
+import android.util.Patterns;
+
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -44,4 +46,8 @@ public class SignupActivity extends AppCompatActivity {
             );
         });
     }
+    private boolean isValidEmail(String email) {
+        return Patterns.EMAIL_ADDRESS.matcher(email).matches();
+    }
+
 }

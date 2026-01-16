@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -48,7 +49,7 @@ public class MainActivity extends AppCompatActivity implements DialogCloseListne
         taskList = new ArrayList<>();
 
         tasksRecyclerView = findViewById(R.id.tasksRecyclerView);
-        tasksRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        tasksRecyclerView.setLayoutManager( new GridLayoutManager(this, 2));
 
         tasksAdapter = new ToDoAdapter(db,this);
         tasksRecyclerView.setAdapter(tasksAdapter);
@@ -89,7 +90,7 @@ public class MainActivity extends AppCompatActivity implements DialogCloseListne
 //        tasksAdapter.setTask(taskList);
 
         taskList = db.getAllTask();
-        Collections.reverse(taskList);
+//        Collections.reverse(taskList); i remove this because it move task reverse
         tasksAdapter.setTask(taskList);
 
 
@@ -102,7 +103,7 @@ public class MainActivity extends AppCompatActivity implements DialogCloseListne
 
     public void handleDialogClose(DialogInterface dialog){
         taskList = db.getAllTask();
-        Collections.reverse(taskList);
+//        Collections.reverse(taskList); i also remove here
         tasksAdapter.setTask(taskList);
         tasksAdapter.notifyDataSetChanged();
     }
